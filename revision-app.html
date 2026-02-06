@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criminal Procedure Revision App - Charge & Joinder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #d1d5db #f3f4f6;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .content-area {
+            height: 100vh;
+            overflow-y: auto;
+        }
+        
+        details > summary {
+            cursor: pointer;
+            user-select: none;
+            outline: none;
+        }
+        
+        details > summary:hover {
+            background-color: #f9fafb;
+        }
+        
+        details[open] > summary {
+            border-bottom: 2px solid #e5e7eb;
+            margin-bottom: 1rem;
+        }
+        
+        .memorize-box {
+            background-color: #fefce8;
+            border-left: 4px solid #eab308;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0.375rem;
+        }
+        
+        .authority-box {
+            background-color: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0.375rem;
+        }
+        
+        .scenario-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0.375rem;
+        }
+        
+        .toc-item {
+            padding: 0.5rem 0;
+            border-left: 3px solid transparent;
+            padding-left: 0.75rem;
+            transition: all 0.2s;
+        }
+        
+        .toc-item:hover {
+            border-left-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+        
+        .sidebar {
+            height: 100vh;
+            overflow-y: auto;
+            background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+        }
+        
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+            background: #f9fafb;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .floating-toc-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 40;
+        }
+        
+        .section-header {
+            scroll-margin-top: 2rem;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <div class="flex h-screen">
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar w-72 border-r border-gray-200 p-6 shadow-sm">
+            <div class="mb-8">
+                <h1 class="text-2xl font-bold text-gray-900">CP Revision</h1>
+                <p class="text-sm text-gray-600 mt-1">Charge & Joinder</p>
+            </div>
+            
+            <nav class="space-y-1">
+                <h2 class="text-xs font-bold uppercase text-gray-500 mb-4 tracking-wider">Part 1: CHARGE</h2>
+                
+                <a href="#intro-charge" class="toc-item block text-sm text-gray-700 hover:text-blue-600">1.0 Introduction to Charge</a>
+                <a href="#form-charge" class="toc-item block text-sm text-gray-700 hover:text-blue-600">2.0 Form of Charge (s.152-154)</a>
+                <a href="#omission-charge" class="toc-item block text-sm text-gray-700 hover:text-blue-600">3.0 Omission to Frame Charge</a>
+                <a href="#drafting" class="toc-item block text-sm text-gray-700 hover:text-blue-600">4.0 Drafting of Charges</a>
+                <a href="#errors" class="toc-item block text-sm text-gray-700 hover:text-blue-600">5.0 Errors in Charges</a>
+                <a href="#amendment" class="toc-item block text-sm text-gray-700 hover:text-blue-600">6.0 Amendment of Charges</a>
+                
+                <h2 class="text-xs font-bold uppercase text-gray-500 mb-4 mt-6 tracking-wider">Part 2: JOINDER</h2>
+                
+                <a href="#joinder-intro" class="toc-item block text-sm text-gray-700 hover:text-blue-600">7.0 Joinder - Duplicity</a>
+                <a href="#joinder-rule" class="toc-item block text-sm text-gray-700 hover:text-blue-600">8.0 Rule Against Joinder</a>
+                <a href="#section-164" class="toc-item block text-sm text-gray-700 hover:text-blue-600">9.0 Section 164 - Same Kind</a>
+                <a href="#section-165" class="toc-item block text-sm text-gray-700 hover:text-blue-600">10.0 Section 165 - Transaction</a>
+                <a href="#section-166" class="toc-item block text-sm text-gray-700 hover:text-blue-600">11.0 Section 166 - Doubtful Offence</a>
+                <a href="#section-170" class="toc-item block text-sm text-gray-700 hover:text-blue-600">12.0 Section 170 - Joinder of Offenders</a>
+            </nav>
+            
+            <button onclick="document.getElementById('toc-panel').classList.toggle('hidden')" 
+                    class="mt-8 w-full px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700 transition-colors">
+                📊 Quick TOC
+            </button>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="content-area flex-1 p-12 space-y-8">
+            <!-- HEADER -->
+            <div class="sticky top-0 bg-white z-30 pb-6 border-b border-gray-100">
+                <h1 class="text-4xl font-bold text-gray-900">Criminal Procedure Revision</h1>
+                <p class="text-lg text-gray-600 mt-2">Comprehensive Study Guide: Charge & Joinder of Offences</p>
+            </div>
+
+            <!-- ===== PART 1: CHARGE ===== -->
+            <section id="intro-charge" class="section-header space-y-6">
+                <details open class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+                    <summary class="text-2xl font-bold text-gray-900 cursor-pointer hover:text-blue-600">
+                        📌 1.0 Introduction to Charge
+                    </summary>
+                    
+                    <div class="space-y-6 mt-6">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Main Concept</h3>
+                            <p class="text-gray-700 leading-relaxed">A charge is a formal and specific accusation of a criminal offence made against a person, marking the beginning of a criminal prosecution. Its primary role is to inform the accused person with clarity and certainty of the offence they are alleged to have committed, so they can prepare their defence.</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Key Points</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>A charge is the first step in the criminal prosecution process.</li>
+                                <li>It is a definite allegation, not a mere suspicion.</li>
+                                <li>It must be clear and certain to inform the accused of the case against them.</li>
+                                <li>It enables the court to understand the scope of the evidence to be presented.</li>
+                                <li>It indicates the potential punishment and the court's jurisdiction.</li>
+                            </ul>
+                        </div>
+
+                        <div class="scenario-box">
+                            <strong class="text-orange-700">💡 SCENARIO EXAMPLE:</strong>
+                            <p class="mt-2">Imagine a person, Ali, is arrested for allegedly stealing a laptop from a store. The police investigate and believe they have enough evidence. The prosecution then formally charges Ali. The charge sheet would state something like: "That you, Ali, on 5th February 2026, at approximately 3:00 PM, at the Tech Store, Jalan Ampang, did commit theft of one laptop, and have thereby committed an offence punishable under Section 379 of the Penal Code." This charge clearly tells Ali what he is accused of, so he and his lawyer can prepare to defend against this specific allegation in court.</p>
+                        </div>
+
+                        <div class="memorize-box">
+                            <strong class="text-yellow-700">📌 MEMORIZE:</strong>
+                            <p class="mt-2">The purpose of a charge is to give the accused person notice of the matter he is accused of with sufficient clearness and certainty so he knows what the prosecution intends to prove and what he must defend against.</p>
+                        </div>
+
+                        <div class="authority-box">
+                            <strong class="text-blue-700">⚖️ AUTHORITY:</strong>
+                            <ul class="list-disc list-inside space-y-2 mt-2 text-gray-700">
+                                <li><strong>Mahomed Humayoon Shah v R:</strong> A charge serves as a notice to the accused, conveying with sufficient clearness and certainty what the prosecution intends to prove against him, and it also informs the court of the matters to which evidence is to be directed.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+            </section>
+
+            <!-- FORM OF CHARGE -->
+            <section id="form-charge" class="section-header space-y-6">
+                <details class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+                    <summary class="text-2xl font-bold text-gray-900 cursor-pointer hover:text-blue-600">
+                        📋 2.0 Form of Charge (s.152-154 CPC)
+                    </summary>
+                    
+                    <div class="space-y-6 mt-6">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Main Concept</h3>
+                            <p class="text-gray-700 leading-relaxed">The form of a charge is governed by specific sections of the Criminal Procedure Code (CPC) and must contain essential details to ensure the accused is fully aware of the allegations. These details include the offence, relevant law, time, date, place, and manner of commission.</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Key Points</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>Form 27 of the Second Schedule of the CPC provides examples of charges.</li>
+                                <li>A charge must state the offence with which the accused is charged (s.152(1) CPC).</li>
+                                <li>If the offence has a specific name, it can be described by that name (s.152(2) CPC).</li>
+                                <li>If there is no specific name, the definition of the offence must be stated to give notice (s.152(3) CPC).</li>
+                                <li>The law and section of the law must be mentioned (s.152(4) CPC).</li>
+                                <li>Particulars of place, time, and date are mandatory for sufficient notice (s.153(1) CPC).</li>
+                                <li>If s.152 and s.153 particulars are insufficient, the manner of commission must be stated (s.154 CPC).</li>
+                            </ul>
+                        </div>
+
+                        <div class="scenario-box">
+                            <strong class="text-orange-700">💡 SCENARIO EXAMPLE:</strong>
+                            <p class="mt-2">If someone is charged with theft, the charge must specify not only that it was theft but also the exact date, time, and location of the theft, and potentially details about the stolen item (e.g., make, colour, and registration number of a vehicle if it was a car). This ensures the accused knows precisely what specific act they are alleged to have committed.</p>
+                        </div>
+
+                        <div class="memorize-box">
+                            <strong class="text-yellow-700">📌 MEMORIZE:</strong>
+                            <p class="mt-2">Section 153(1) CPC mandates that particulars of the place, time, and date of the alleged offence must be stated to provide the accused with reasonably sufficient notice.</p>
+                        </div>
+
+                        <div class="authority-box">
+                            <strong class="text-blue-700">⚖️ AUTHORITY:</strong>
+                            <ul class="list-disc list-inside space-y-2 mt-2 text-gray-700">
+                                <li>Section 152(1) CPC: A charge must state the offence with which the accused is charged.</li>
+                                <li>Section 152(2) CPC: If an offence has a specific name, it can be described by that name only.</li>
+                                <li>Section 152(3) CPC: If no specific name, the definition must be stated to give notice.</li>
+                                <li>Section 152(4) CPC: The law and section of the law must be mentioned.</li>
+                                <li>Section 153(1) CPC: Particulars of place, time, and date must be stated for sufficient notice.</li>
+                                <li>Section 154 CPC: If particulars under s.152 and s.153 are insufficient, the manner of commission must be stated.</li>
+                                <li><strong>PP v Chung Tshun Tin & Ors [2008] 1 MLJ 559:</strong> A charge for possession of dangerous drugs was deemed sufficient as it included particulars of date, place, time, and drug amounts, satisfying s.152 and s.153 CPC.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+            </section>
+
+            <!-- OMISSION TO FRAME CHARGE -->
+            <section id="omission-charge" class="section-header space-y-6">
+                <details class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+                    <summary class="text-2xl font-bold text-gray-900 cursor-pointer hover:text-blue-600">
+                        ⚠️ 3.0 Omission to Frame Charge
+                    </summary>
+                    
+                    <div class="space-y-6 mt-6">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Main Concept</h3>
+                            <p class="text-gray-700 leading-relaxed">An omission to frame a charge or an error in it does not automatically invalidate a finding or sentence unless it has caused a failure of justice. The law provides mechanisms to cure such irregularities, placing the burden on the accused to prove they were misled.</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Key Points</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>No finding or sentence is invalid merely because no charge was framed, unless it caused a failure of justice (s.421 CPC).</li>
+                                <li>Errors or omissions in stating the offence or particulars are not material unless the accused was misled and a failure of justice occurred (s.156 CPC).</li>
+                                <li>Section 422 CPC is a general provision for curing errors, omissions, or irregularities in a charge.</li>
+                                <li>If the case is clearly explained and the accused has a fair opportunity to defend, minor procedural mistakes are curable.</li>
+                                <li>The trial is not vitiated unless the accused can show substantial prejudice.</li>
+                            </ul>
+                        </div>
+
+                        <div class="scenario-box">
+                            <strong class="text-orange-700">💡 SCENARIO EXAMPLE:</strong>
+                            <p class="mt-2">If a charge incorrectly states the date of an offence but the accused was fully aware of the actual date during the trial, had ample opportunity to present their defence, and no actual prejudice was suffered, then the error in the date might be considered curable under s.156 or s.422 CPC. However, if the incorrect date led the accused to prepare an alibi for the wrong day, causing them to be unable to properly defend themselves, then a failure of justice might have occurred.</p>
+                        </div>
+
+                        <div class="memorize-box">
+                            <strong class="text-yellow-700">📌 MEMORIZE:</strong>
+                            <p class="mt-2">An error or omission in a charge is not material unless the accused has been misled by it AND there has been a failure of justice.</p>
+                        </div>
+
+                        <div class="authority-box">
+                            <strong class="text-blue-700">⚖️ AUTHORITY:</strong>
+                            <ul class="list-disc list-inside space-y-2 mt-2 text-gray-700">
+                                <li>Section 421 CPC: No finding or sentence is invalid for omission to frame a charge unless a failure of justice is caused.</li>
+                                <li>Section 156 CPC: Errors/omissions in stating offence/particulars are not material unless the accused is misled and a failure of justice is occasioned.</li>
+                                <li>Section 422 CPC: General provision for curing errors, omissions, or irregularities in a charge.</li>
+                                <li><strong>Ho Ming Siang v PP:</strong> The date of the offence is not always essential unless it is a material part of the offence.</li>
+                                <li><strong>Dato' Seri Anwar Bin Ibrahim v PP:</strong> Failure to prove a material matter like 'time' (s.153(1)) can lead to a conviction being set aside.</li>
+                                <li><strong>Gurbachan Singh:</strong> Failure of justice requires additional evidence to be necessary, not just impossible to pronounce judgment, and power must be exercised sparingly.</li>
+                                <li><strong>Abdul Rahim:</strong> Failure of justice can occur if a verdict is erroneous due to misdirection or misunderstanding of law by the jury.</li>
+                                <li><strong>Low Seng Wah v PP [1962] 1 MLJ 107:</strong> The burden is on the accused to establish that they were misled by an error or omission.</li>
+                                <li><strong>Gunalan a/l Visuanathan v PP:</strong> An incorrect charge (e.g., s.392 and s.397 PC instead of just s.392 PC) can be curable under s.422 CPC if no prejudice is shown.</li>
+                                <li><strong>Periasamy & Anor v PP:</strong> A defective charge inconsistent with the section (e.g., s.148 PC) and prejudicing the accused is not curable under s.156 and s.422 CPC.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+            </section>
+
+            <!-- DRAFTING OF CHARGES -->
+            <section id="drafting" class="section-header space-y-6">
+                <details class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+                    <summary class="text-2xl font-bold text-gray-900 cursor-pointer hover:text-blue-600">
+                        ✍️ 4.0 Drafting of Charges
+                    </summary>
+                    
+                    <div class="space-y-6 mt-6">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Main Concept</h3>
+                            <p class="text-gray-700 leading-relaxed">Drafting charges involves adhering to specific forms and guidelines outlined in the Criminal Procedure Code (CPC) to ensure accuracy and legal compliance. This includes referencing prescribed forms and detailing the offence according to the relevant penal statutes.</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Key Points</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>Reference should be made to Form 27 in the Second Schedule of the CPC for general charges.</li>
+                                <li>For charges before the High Court, Form 28 in the Second Schedule of the CPC should be referred to.</li>
+                                <li>Charges must clearly state the offence and the specific section of the penal statute under which it is punishable.</li>
+                            </ul>
+                        </div>
+
+                        <div class="scenario-box">
+                            <strong class="text-orange-700">💡 SCENARIO EXAMPLE:</strong>
+                            <p class="mt-2">When drafting a charge for voluntarily causing grievous hurt, the prosecutor would refer to Form 27 and ensure the charge includes the date, time, exact location, the act committed (voluntarily caused grievous hurt to Ali bin Ahmad), and the specific section of the Penal Code (s.325 PC) under which the offence is punishable. This structured approach ensures all legal requirements for a valid charge are met.</p>
+                        </div>
+
+                        <div class="memorize-box">
+                            <strong class="text-yellow-700">📌 MEMORIZE:</strong>
+                            <p class="mt-2">Always refer to Form 27 (general) or Form 28 (High Court) of the Second Schedule of the CPC for guidance on drafting charges to ensure all necessary particulars are included.</p>
+                        </div>
+
+                        <div class="authority-box">
+                            <strong class="text-blue-700">⚖️ AUTHORITY:</strong>
+                            <ul class="list-disc list-inside space-y-2 mt-2 text-gray-700">
+                                <li>Form 27, Second Schedule CPC: Provides examples of charges.</li>
+                                <li>Form 28, Second Schedule CPC: Provides examples of charges before the High Court.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+            </section>
+
+            <!-- ERRORS IN CHARGES -->
+            <section id="errors" class="section-header space-y-6">
+                <details class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+                    <summary class="text-2xl font-bold text-gray-900 cursor-pointer hover:text-blue-600">
+                        🔧 5.0 Errors in Charges
+                    </summary>
+                    
+                    <div class="space-y-6 mt-6">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Main Concept</h3>
+                            <p class="text-gray-700 leading-relaxed">Errors or omissions in a charge are generally not fatal to a case unless they lead to the accused being misled and consequently result in a failure of justice. The Criminal Procedure Code provides provisions for curing such irregularities, emphasizing that the accused must demonstrate actual prejudice.</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Key Points</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>An error or omission in stating the offence or particulars is not material unless the accused is misled by it and it occasions a failure of justice (s.156 CPC).</li>
+                                <li>Section 156 CPC, read with s.154 CPC, aims to prevent failure of justice due to non-compliance with charge requirements.</li>
+                                <li>A conviction cannot be set aside unless the irregularity misled the accused and caused a failure of justice.</li>
+                                <li>Section 422 CPC is a general provision for curing any error, omission, or irregularity in the charge, provided it does not occasion a failure of justice.</li>
+                                <li>If the case is fully and clearly explained, and the accused has a fair opportunity to defend, minor procedural mistakes are curable.</li>
+                                <li>The trial is not vitiated unless the accused can show substantial prejudice.</li>
+                                <li>The burden is on the accused to establish that they were misled by the error or omission.</li>
+                            </ul>
+                        </div>
+
+                        <div class="scenario-box">
+                            <strong class="text-orange-700">💡 SCENARIO EXAMPLE:</strong>
+                            <p class="mt-2">If a charge contains a typographical error in the date of the offence, but the accused and their legal counsel were fully aware of the correct date throughout the proceedings and were able to present their defence without hindrance, then this error would likely be considered curable under s.156 or s.422 CPC. However, if the error was significant enough to genuinely confuse the accused about the actual incident they needed to defend against, leading to a flawed defence, then it could amount to a failure of justice.</p>
+                        </div>
+
+                        <div class="memorize-box">
+                            <strong class="text-yellow-700">📌 MEMORIZE:</strong>
+                            <p class="mt-2">An error or omission in a charge is curable if the accused was not misled and there was no failure of justice; the burden to prove otherwise rests on the accused.</p>
+                        </div>
+
+                        <div class="authority-box">
+                            <strong class="text-blue-700">⚖️ AUTHORITY:</strong>
+                            <ul class="list-disc list-inside space-y-2 mt-2 text-gray-700">
+                                <li>Section 156 CPC: No error/omission in stating offence/particulars is material unless accused is misled and it occasions a failure of justice.</li>
+                                <li>Section 422 CPC: General provision for curing any error/omission/irregularity in the charge unless it occasions a failure of justice.</li>
+                                <li><strong>Gurbachan Singh:</strong> Failure of justice requires additional evidence to be necessary, not just impossible to pronounce judgment, and power must be exercised sparingly.</li>
+                                <li><strong>Abdul Rahim:</strong> Failure of justice can occur if a verdict is erroneous due to misdirection or misunderstanding of law by the jury.</li>
+                                <li><strong>Low Seng Wah v PP [1962] 1 MLJ 107:</strong> The burden is on the accused to establish that they were misled by the error/omission.</li>
+                                <li><strong>Gunalan a/l Visuanathan v PP:</strong> An incorrect charge (e.g., s.392 and s.397 PC instead of just s.392 PC) can be curable under s.422 CPC if no prejudice is shown.</li>
+                                <li><strong>Periasamy & Anor v PP:</strong> A defective charge inconsistent with the section (s.148 PC) and prejudicing the accused is not curable under s.156 and s.422 CPC.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+            </section>
+
+            <!-- AMENDMENT OF CHARGES -->
+            <section id="amendment" class="section-header space-y-6">
+                <details class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+                    <summary class="text-2xl font-bold text-gray-900 cursor-pointer hover:text-blue-600">
+                        ✏️ 6.0 Amendment of Charges (s.158-162 CPC)
+                    </summary>
+                    
+                    <div class="space-y-6 mt-6">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Main Concept</h3>
+                            <p class="text-gray-700 leading-relaxed">Charges can be altered or added to by the court at any time before judgment is pronounced, as per sections 158-162 CPC. This flexibility allows for adjustments during trial, but strict procedures must be followed to ensure the accused's rights are protected, including explaining the amended charge and allowing for a new trial or adjournment if prejudice occurs.</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Key Points</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>The court may alter or add to any charge at any time before judgment is pronounced (s.158(1) CPC).</li>
+                                <li>Every alteration or addition must be read and explained to the accused (s.158(2) CPC).</li>
+                                <li>Subordinate courts have a duty to consider and amend the charge if a prima facie case for another offence is found (s.173(h)(ii) CPC).</li>
+                                <li>After amendment, the court must ask the accused to plead and state if they are ready for trial on the new charge (s.159 CPC).</li>
+                                <li>If immediate proceeding prejudices the accused or prosecution, the court may direct a new trial or adjourn (s.160 CPC).</li>
+                                <li>If the amended charge requires prior sanction from the Public Prosecutor, proceedings will be stayed until sanction is obtained (s.161 CPC).</li>
+                                <li>If the charge is amended after the trial commences, both prosecution and accused must be allowed to recall or re-summon and examine witnesses (s.162 CPC).</li>
+                                <li>It is not the court's duty to amend the charge; the prosecution should apply for amendment.</li>
+                            </ul>
+                        </div>
+
+                        <div class="scenario-box">
+                            <strong class="text-orange-700">💡 SCENARIO EXAMPLE:</strong>
+                            <p class="mt-2">During a trial for theft, new evidence emerges suggesting the accused also committed criminal breach of trust with the stolen items. The prosecution can apply to amend the charge to include criminal breach of trust. The court, if it allows the amendment, must then read and explain the new charge to the accused. The accused would then be asked if they are ready to proceed. If they need more time to prepare their defence against the new charge, the court might grant an adjournment or even order a new trial to ensure fairness, and both sides would have the right to recall witnesses.</p>
+                        </div>
+
+                        <div class="memorize-box">
+                            <strong class="text-yellow-700">📌 MEMORIZE:</strong>
+                            <p class="mt-2">Section 158(1) CPC allows the court to alter or add to any charge at any time before judgment, but Section 158(2) CPC mandates that such changes must be read and explained to the accused.</p>
+                        </div>
+
+                        <div class="authority-box">
+                            <strong class="text-blue-700">⚖️ AUTHORITY:</strong>
+                            <ul class="list-disc list-inside space-y-2 mt-2 text-gray-700">
+                                <li>Section 158(1) CPC: Court may alter/add to any charge at any time before judgment.</li>
+                                <li>Section 158(2) CPC: Every alteration/addition must be read and explained to the accused.</li>
+                                <li>Section 173(h)(ii) CPC: Subordinate courts have a duty to consider and amend charges for other offences if a prima facie case exists.</li>
+                                <li>Section 159 CPC: After amendment, the court must call upon the accused to plead and state readiness for trial.</li>
+                                <li>Section 160 CPC: Court may direct a new trial or adjourn if immediate proceeding prejudices the accused or prosecution.</li>
+                                <li>Section 161 CPC: Proceedings stayed if amended charge requires Public Prosecutor's sanction.</li>
+                                <li>Section 162 CPC: Prosecution and accused allowed to recall/re-examine witnesses if charge amended after trial commencement.</li>
+                                <li><strong>Heng You Nang v PP:</strong> It is not the court's duty to amend the charge; prosecution should apply.</li>
+                                <li><strong>Oh Keng Seng v PP [1980] 2 MLJ 244:</strong> Amendment of charge is within trial court's power under s.158 CPC if s.159 requirements are met and no prejudice to appellant.</li>
+                                <li><strong>PP v James Tan:</strong> Court amended charge from rape to outrage of modesty due to insufficient evidence for rape at the end of the prosecution's case.</li>
+                            </ul>
+                        </div>
+
+                        <h4 class="text-lg font-semibold text-gray-900 mt-8">Amended Charge to be Read and Explained</h4>
+                        <p class="text-gray-700 leading-relaxed">When a charge is amended, it is crucial that the new or altered charge is read and explained to the accused. Failure to do so can, in some circumstances, be fatal to the trial, especially if it leads to a failure of justice or deprives the accused of their right to a fair defence.</p>
+
+                        <div class="bg-white border border-gray-200 rounded p-4 space-y-4">
+                            <div>
+                                <p class="text-gray-700"><strong>Key Points:</strong></p>
+                                <ul class="list-disc list-inside space-y-2 text-gray-700 mt-2">
+                                    <li>Failure to read and explain an amended charge is not always fatal, depending on the facts of the case.</li>
+                                    <li>If the original charge did not disclose the actual offence until amendment, and the amended charge was not read and explained, the trial may be a nullity.</li>
+                                    <li>The appeal records must show that the amended charge was read and explained to the accused, and that an option to recall witnesses was given.</li>
+                                </ul>
+                            </div>
+
+                            <div class="scenario-box">
+                                <strong class="text-orange-700">💡 SCENARIO EXAMPLE:</strong>
+                                <p class="mt-2">If a judge amends a charge during a trial but fails to read and explain the new charge to the accused, and the accused is subsequently convicted, the conviction could be overturned on appeal. This is particularly true if the accused was unaware of the specific new allegations against them and thus could not properly defend themselves, leading to a failure of justice.</p>
+                            </div>
+
+                            <div class="memorize-box">
+                                <strong class="text-yellow-700">📌 MEMORIZE:</strong>
+                                <p class="mt-2">While failure to read and explain an amended charge is not always fatal, it can render a trial a nullity if it results in a failure of justice or substantial prejudice to the accused.</p>
+                            </div>
+
+                            <div class="authority-box">
+                                <strong class="text-blue-700">⚖️ AUTHORITY:</strong>
+                                <ul class="list-disc list-inside space-y-2 mt-2 text-gray-700">
+                                    <li><strong>Quek Ching Kim v Reg [1956] 1 MLJ 54 & Hee Nyuk Fook v PP [1988] 2 MLJ 360:</strong> Failure to read and explain a charge is not fatal depending on the facts of the case.</li>
+                                    <li><strong>Singah Mohamed Hussin v PP:</strong> If the original charge did not disclose the actual offence until amendment at the close of the defence's case, and the amended charge was not read and explained, the trial was a nullity.</li>
+                                    <li><strong>Ng Terk Chai v PP:</strong> Where an amended charge was not shown to be read and explained, and no option to recall witnesses was given, it occasioned a failure of justice and could not be cured under s.422 CPC.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <h4 class="text-lg font-semibold text-gray-900 mt-8">Right to Recall and Examine Witnesses</h4>
+                        <p class="text-gray-700 leading-relaxed">When a charge is amended after the commencement of a trial, both the prosecution and the accused have a statutory right to recall or re-summon and examine witnesses. This right is crucial to ensure a fair trial, allowing parties to address the new allegations or defence strategies arising from the amendment.</p>
+
+                        <div class="bg-white border border-gray-200 rounded p-4 space-y-4">
+                            <div>
+                                <p class="text-gray-700"><strong>Key Points:</strong></p>
+                                <ul class="list-disc list-inside space-y-2 text-gray-700 mt-2">
+                                    <li>If the charge is amended after the commencement of the trial, the prosecution and the accused must be allowed to recall or re-summon and examine witnesses (s.162 CPC).</li>
+                                    <li>Depriving the accused of this right can be fatal to the trial.</li>
+                                </ul>
+                            </div>
+
+                            <div class="scenario-box">
+                                <strong class="text-orange-700">💡 SCENARIO EXAMPLE:</strong>
+                                <p class="mt-2">If a charge is amended mid-trial, and the defence believes that certain witnesses who testified earlier need to be re-examined in light of the new allegations, the court must allow them to recall those witnesses. If the court refuses, it would be seen as depriving the accused of their right under s.162 CPC, potentially leading to the conviction being set aside.</p>
+                            </div>
+
+                            <div class="memorize-box">
+                                <strong class="text-yellow-700">📌 MEMORIZE:</strong>
+                                <p class="mt-2">Section 162 CPC guarantees the right to recall or re-summon and examine witnesses for both the prosecution and the accused when a charge is amended after the commencement of the trial.</p>
+                            </div>
+
+                            <div class="authority-box">
+                                <strong class="text-blue-700">⚖️ AUTHORITY:</strong>
+                                <ul class="list-disc list-inside space-y-2 mt-2 text-gray-700">
+                                    <li>Section 162 CPC: If the charge is amended after the commencement of the trial, the prosecution and the accused must be allowed to recall or re-summon and examine witnesses.</li>
+                                    <li><strong>S Subramaniam A/L Shanmugam v PP [2002] 7 MLJ 155:</strong> Where the charge was amended but the judge did not read it to the accused and did not allow the accused to recall witnesses, it was deemed fatal.</li>
+                                    <li><strong>Hj Maamor Bin Hj Abdul Manap v PP [2002] 6 MLJ 668:</strong> The learned trial judge deprived the accused of his right under s.162 CPC to recall witnesses by proceeding to convict after a new charge was read, viewing that no further evidence was required.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+            </section>
+
+            <!-- ===== PART 2: JOINDER ===== -->
+            <section id="joinder-intro" class="section-header space-y-6 mt-12">
+                <details class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+                    <summary class="text-2xl font-bold text-gray-900 cursor-pointer hover:text-blue-600">
+                        🔗 7.0 Joinder of Offences and Charges - Rule Against Duplicity
+                    </summary>
+                    
+                    <div class="space-y-6 mt-6">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Main Concept</h3>
+                            <p class="text-gray-700 leading-relaxed">The rule against duplicity, also known as the rule against joinder of offences, dictates that each distinct offence must be presented in its own separate charge. This prevents the inclusion of multiple offences within a single charge, ensuring clarity and fairness for the accused during legal proceedings.</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Key Points</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>A single distinct offence requires a single charge; multiple distinct offences necessitate multiple charges.</li>
+                                <li>Offences are considered distinct if they fall under different sections of the Penal Code or other penal statutes, occur at different times or on separate occasions, or are committed against different individuals.</li>
+                                <li>The purpose of this rule is to prevent confusion for the accused, avoid simultaneous accusations for various charges, and protect the court from prejudice caused by irrelevant evidence.</li>
+                                <li>Duplicity can lead to either a curable irregularity or an incurable illegality, depending on the specific circumstances of the case.</li>
+                                <li>The determining factor for whether duplicity is an irregularity or an illegality is if the charge combines two separate offences that can be tried together under specific exceptions (s. 153, s. 164, s. 165, s. 166, or s. 170 CPC).</li>
+                                <li>An exception exists under s.153(2) CPC for criminal breach of trust (s.406 – 409 PC) and dishonest misappropriation of money (s.403 & 404 PC).</li>
+                                <li>Under this exception, several such offences committed within a year can be combined into one charge, provided the charge specifies the total sum and the start and end dates of the offences within that year.</li>
+                            </ul>
+                        </div>
+
+                        <div class="scenario-box">
+                            <strong class="text-orange-700">💡 SCENARIO EXAMPLE:</strong>
+                            <p class="mt-2">In PP v Norzilan bin Yaacob & Anor [1989] 1 MLJ 442, the discovery of cannabis in three different locations within a house meant that three separate charges should have been filed, not a single one, as each finding constituted a distinct offence. Similarly, in PP v Mohamed Fathi [1979] 2 MLJ 75, the accused used four forged documents on three separate occasions, but was faced with only one charge. The court highlighted that this single charge improperly combined four distinct offences that required individual proof.</p>
+                        </div>
+
+                        <div class="memorize-box">
+                            <strong class="text-yellow-700">📌 MEMORIZE:</strong>
+                            <p class="mt-2">The crucial legal principle to remember is from See Yew Poo v PP [1949] MLJ 131: If a charge includes two separate offences that can be tried together under exceptions (s. 153, s. 164, s. 165, s. 166, or s. 170 CPC), it is a mere irregularity curable by s. 422 CPC, provided no failure of justice occurs. However, if the charge contains two separate offences that cannot be tried together, then the duplicity constitutes an illegality that cannot be cured by s. 422 CPC.</p>
+                        </div>
+
+                        <div class="authority-box">
+                            <strong class="text-blue-700">⚖️ AUTHORITY:</strong>
+                            <ul class="list-disc list-inside space-y-2 mt-2 text-gray-700">
+                                <li>Section 163 CPC (First limb): Mandates that every distinct offence must be mentioned in a separate charge.</li>
+                                <li>Section 153(2) CPC: Provides an exception where several offences of criminal breach of trust or dishonest misappropriation of money committed within a year can be placed in a single charge.</li>
+                                <li>Section 422 CPC: Allows for the curing of irregularities if they do not occasion a failure of justice.</li>
+                                <li><strong>Lee Chin Kee v PP [1935] MLJ 157:</strong> Held that duplicity of charges is merely an irregularity and not a nullity and is curable.</li>
+                                <li><strong>Jagar Singh v PP [1936] 1 MLJ 92:</strong> Ruled that a conviction was bad for duplicity and is an illegality that is not curable when the charged section created two separate offences.</li>
+                                <li><strong>Yap Liow Swee v PP [1937] 6 MLJ 225:</strong> Determined that duplicity was deemed as an illegality because the accused was left in doubt as to which offence he had been convicted for.</li>
+                                <li><strong>Muthan v PP [1947] MLJ 86:</strong> Affirmed that the prosecution is at fault for framing the charge in a duplicated manner, leading to an illegality.</li>
+                                <li><strong>See Yew Poo v PP [1949] MLJ 131:</strong> Established the test for duplicity, distinguishing between a mere irregularity & can be cured by s. 422 if it does not occasion to a failure of justice and an illegality and cannot be cured by s. 422.</li>
+                                <li><strong>PP v Norzilan bin Yaacob & Anor [1989] 1 MLJ 442:</strong> Illustrated that there should be 3 charges all together when distinct quantities of drugs were found in different locations.</li>
+                                <li><strong>PP v Mohamed Fathi [1979] 2 MLJ 75:</strong> Demonstrated that a single charge was bad for duplicity as it contained four distinct offences which are to be proven separately.</li>
+                                <li><strong>Sheikh Hassan v PP [1940] MLJ 69:</strong> Confirmed that a charge combining multiple CBT offences within a year, stating the gross sum and dates, was a good charge under s. 153(2) CPC.</li>
+                                <li><strong>Shably Ahmad v PP [1992] 2 CLJ 1269:</strong> Held that a charge for CBT cannot be altered to the offence cheating as both of them were mutually exclusive from one another.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+            </section>
+
+            <!-- RULE AGAINST JOINDER -->
+            <section id="joinder-rule" class="section-header space-y-6">
+                <details class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+                    <summary class="text-2xl font-bold text-gray-900 cursor-pointer hover:text-blue-600">
+                        ⚡ 8.0 Rule Against Joinder of Charges
+                    </summary>
+                    
+                    <div class="space-y-6 mt-6">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Main Concept</h3>
+                            <p class="text-gray-700 leading-relaxed">The general rule, as stated in the second limb of Section 163 of the Criminal Procedure Code (CPC), is that for every distinct charge against an accused person, there must be a separate trial. This means one charge is to be tried in one trial. The purpose is to avoid prejudicing the accused and the court with multiple unrelated accusations at once.</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Key Points</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>Each charge must be tried separately.</li>
+                                <li>An accused person must be tried separately for each charge.</li>
+                                <li>Combining multiple charges in one trial is called a "misjoinder of charges."</li>
+                                <li>Historically, a misjoinder of charges was considered an incurable illegality, meaning the trial would be void.</li>
+                            </ul>
+                        </div>
+
+                        <div class="scenario-box">
+                            <strong class="text-orange-700">💡 SCENARIO EXAMPLE:</strong>
+                            <p class="mt-2">Ali is accused of committing theft on Monday and causing grievous hurt to a different person on Friday. According to the rule against joinder of charges, the prosecution cannot try Ali for both the theft and the grievous hurt in a single trial. There must be two separate trials: one for the theft charge and another for the grievous hurt charge.</p>
+                        </div>
+
+                        <div class="memorize-box">
+                            <strong class="text-yellow-700">📌 MEMORIZE:</strong>
+                            <p class="mt-2">The fundamental principle is one charge, one trial. Any deviation from this rule is a misjoinder, which is an illegality that cannot be cured, as established in the landmark case of Subramaniam Iyer v King Emperor.</p>
+                        </div>
+
+                        <div class="authority-box">
+                            <strong class="text-blue-700">⚖️ AUTHORITY:</strong>
+                            <ul class="list-disc list-inside space-y-2 mt-2 text-gray-700">
+                                <li>Section 163 CPC: This section establishes the foundational rule that for every distinct offence there shall be a separate charge, and every such charge shall be tried separately.</li>
+                                <li><strong>Subramaniam Iyer v King Emperor:</strong> The Privy Council held that trying an accused for various offences at the same time is an illegality, not a mere irregularity. Disobeying this express provision cannot be cured.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Joinder Decision Tree -->
+                        <div class="mt-8 p-6 bg-gray-50 rounded-lg border border-gray-200">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">Joinder of Charges - Decision Tree</h4>
+                            <div class="mermaid">
+                                graph TD
+                                    A[Multiple Charges Against Accused] --> B{Can they be tried together?}
+                                    B -->|No exceptions apply| C["❌ Misjoinder<br/>One charge, one trial<br/>INCURABLE ILLEGALITY"]
+                                    B -->|Exception applies| D{Which exception?}
+                                    D -->|s.164: Same kind<br/>within 12 months<br/>max 3 offences| E["✓ s.164 CPC<br/>Joint trial allowed"]
+                                    D -->|s.165: Same<br/>transaction| F["✓ s.165 CPC<br/>Joint trial allowed"]
+                                    D -->|s.166: Doubtful<br/>which offence| G["✓ s.166 CPC<br/>Alternative charges"]
+                                    D -->|s.170: Multiple<br/>offenders| H["✓ s.170 CPC<br/>Joint trial of offenders"]
+                                    
+                                    style C fill:#ffebee,stroke:#c62828,stroke-width:3px
+                                    style E fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+                                    style F fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+                                    style G fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+                                    style H fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+                            </div>
+                        </div>
+
+                        <h4 class="text-lg font-semibold text-gray-900 mt-8">Exceptions to the Rule Against Joinder of Charges</h4>
+                        <p class="text-gray-700 leading-relaxed">While the general rule is one charge, one trial, the Criminal Procedure Code provides specific exceptions under Sections 164, 165, 166, and 170.</p>
+                    </div>
+                </details>
+            </section>
+
+            <!-- SECTION 164 -->
+            <section id="section-164" class="section-header space-y-6">
+                <details class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+                    <summary class="text-2xl font-bold text-gray-900 cursor-pointer hover:text-blue-600">
+                        📊 9.0 Exception s.164 CPC - Offences of the Same Kind
+                    </summary>
+                    
+                    <div class="space-y-6 mt-6">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Main Concept</h3>
+                            <p class="text-gray-700 leading-relaxed">This exception allows for the joint trial of up to three offences of the same kind, committed by a single accused person within a period of twelve months. The victims of these offences may or may not be the same.</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Key Points</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>One accused person.</li>
+                                <li>More than one offence (maximum of three).</li>
+                                <li>Offences must be of the same kind.</li>
+                                <li>Offences committed within a 12-month period.</li>
+                                <li>Victims can be different.</li>
+                            </ul>
+                        </div>
+
+                        <div class="scenario-box">
+                            <strong class="text-orange-700">💡 SCENARIO EXAMPLE:</strong>
+                            <p class="mt-2">An accused commits three separate thefts from three different individuals over a period of ten months. Since theft is an offence of the same kind, and all were committed within a year, these three charges can be tried together in one trial under Section 164(1) CPC.</p>
+                        </div>
+
+                        <div class="memorize-box">
+                            <strong class="text-yellow-700">📌 MEMORIZE:</strong>
+                            <p class="mt-2">For Section 164(1) CPC, remember the '3-12-same kind' rule: maximum 3 offences, committed within 12 months, and all must be of the same kind.</p>
+                        </div>
+
+                        <div class="authority-box">
+                            <strong class="text-blue-700">⚖️ AUTHORITY:</strong>
+                            <ul class="list-disc list-inside space-y-2 mt-2 text-gray-700">
+                                <li>Section 164(1) CPC: Permits a person to be charged with and tried at one trial for any number of offences of the same kind, not exceeding three, committed within the space of twelve months.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+            </section>
+
+            <!-- SECTION 165 -->
+            <section id="section-165" class="section-header space-y-6">
+                <details class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+                    <summary class="text-2xl font-bold text-gray-900 cursor-pointer hover:text-blue-600">
+                        🔀 10.0 Exception s.165 CPC - Same Transaction
+                    </summary>
+                    
+                    <div class="space-y-6 mt-6">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Main Concept</h3>
+                            <p class="text-gray-700 leading-relaxed">This exception allows for the joint trial of offences that are so connected as to form part of the same transaction. It also covers situations where acts constitute an offence under multiple provisions of law or where individual acts combine to form another separate offence.</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Key Points</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>One accused person.</li>
+                                <li>More than one offence.</li>
+                                <li>Offences committed by a series of acts so connected together that they form the same transaction.</li>
+                                <li>Acts constituting an offence under more than one law provision can be tried together.</li>
+                                <li>Individual acts that combine to form another separate offence can be tried together.</li>
+                            </ul>
+                        </div>
+
+                        <div class="scenario-box">
+                            <strong class="text-orange-700">💡 SCENARIO EXAMPLE:</strong>
+                            <p class="mt-2">During a house break-in, an accused person commits theft, assaults the homeowner, and then sets fire to the house to destroy evidence. These acts, though distinct offences, are so connected in time, place, and purpose that they form part of the same transaction and can be tried jointly under Section 165(1) CPC.</p>
+                        </div>
+
+                        <div class="memorize-box">
+                            <strong class="text-yellow-700">📌 MEMORIZE:</strong>
+                            <p class="mt-2">The key to Section 165(1) CPC is the concept of 'same transaction', which requires community of purpose or design and continuity of action, as highlighted in R v Shahapurkar and Amrita Lal Hazra v Emperor.</p>
+                        </div>
+
+                        <div class="authority-box">
+                            <strong class="text-blue-700">⚖️ AUTHORITY:</strong>
+                            <ul class="list-disc list-inside space-y-2 mt-2 text-gray-700">
+                                <li>Section 165(1) CPC: Allows for joint trial if the acts are so connected together as to form the same transaction.</li>
+                                <li>Section 165(2) CPC: Allows for joint trial if the acts constitute an offence under more than one provision of law.</li>
+                                <li>Section 165(3) CPC: Allows for joint trial if individual acts combine to constitute another separate offence.</li>
+                                <li><strong>R v Shahapurkar ILR 30 Bom 49:</strong> Defined 'transaction' as 'carrying through', emphasizing continuity of action and purpose, and a particular and definite purpose.</li>
+                                <li><strong>Amrita Lal Hazra v Emperor 42 Cal 957:</strong> Stated that proximity of time & place, continuity of action, purpose/design are matters to consider for 'same transaction'.</li>
+                                <li><strong>Babulal Choukhani v Emperor AIR 1938 PC 130:</strong> The determination of 'same transaction' is made at the time the charge is framed, not at the end of the trial.</li>
+                                <li><strong>Lim Ong Lum v R [1926] SSLR 152:</strong> The court can impose punishment for each offence, provided the total does not exceed the maximum for any one offence.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+            </section>
+
+            <!-- SECTION 166 -->
+            <section id="section-166" class="section-header space-y-6">
+                <details class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+                    <summary class="text-2xl font-bold text-gray-900 cursor-pointer hover:text-blue-600">
+                        ❓ 11.0 Exception s.166 CPC - Doubtful Offence
+                    </summary>
+                    
+                    <div class="space-y-6 mt-6">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Main Concept</h3>
+                            <p class="text-gray-700 leading-relaxed">This exception applies when the facts are certain, but there is uncertainty as to which specific offence the facts will prove. In such cases, the accused can be charged with all or any of the offences, or in the alternative.</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Key Points</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>One accused person.</li>
+                                <li>More than one offence.</li>
+                                <li>Offences committed in a single act or a series of acts.</li>
+                                <li>Uncertainty exists as to which offence the facts will establish.</li>
+                                <li>Accused can be charged with all/any offences, or in the alternative.</li>
+                            </ul>
+                        </div>
+
+                        <div class="scenario-box">
+                            <strong class="text-orange-700">💡 SCENARIO EXAMPLE:</strong>
+                            <p class="mt-2">An accused is found with stolen goods. It is unclear whether they committed the theft themselves or received the stolen property knowing it was stolen. Under Section 166 CPC, the accused can be charged in the alternative for both theft and receiving stolen property, and both charges can be tried together.</p>
+                        </div>
+
+                        <div class="memorize-box">
+                            <strong class="text-yellow-700">📌 MEMORIZE:</strong>
+                            <p class="mt-2">When a single act or series of acts is of such a nature that it is doubtful which of several offences the facts which can be proved will constitute, the accused may be charged with all or any of such offences, or charged in the alternative with having committed some one of the said offences.</p>
+                        </div>
+
+                        <div class="authority-box">
+                            <strong class="text-blue-700">⚖️ AUTHORITY:</strong>
+                            <ul class="list-disc list-inside space-y-2 mt-2 text-gray-700">
+                                <li>Section 166 CPC: Authorizes alternative charges under different sections when it is doubtful which offence the facts to be proved will constitute.</li>
+                                <li><strong>Hassan bin Isahak v PP [1948-49] MLJ:</strong> Confirmed that Section 166 (then S.176) authorizes alternative charges when it is doubtful which offence the facts will constitute.</li>
+                                <li><strong>PP v Abdullah Ambek [1984] 1 CLJ 189:</strong> If the prosecution is uncertain which of the offences the facts will establish, they should charge the accused with both offences in the alternative.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+            </section>
+
+            <!-- SECTION 170 -->
+            <section id="section-170" class="section-header space-y-6">
+                <details class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+                    <summary class="text-2xl font-bold text-gray-900 cursor-pointer hover:text-blue-600">
+                        👥 12.0 Exception s.170 CPC - Joinder of Offenders
+                    </summary>
+                    
+                    <div class="space-y-6 mt-6">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Main Concept</h3>
+                            <p class="text-gray-700 leading-relaxed">This exception allows for the joint trial of multiple accused persons in specific circumstances, such as when they are accused of committing the same or different offences in the same transaction, or when one is accused of an offence and another of abetment or attempt to commit the same offence.</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">Key Points</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>More than one accused person.</li>
+                                <li>Accused of committing the same/different offence in the same transaction.</li>
+                                <li>One accused of an offence, another of abetment/attempt to commit the same offence.</li>
+                                <li>The court has discretion to allow joint trials.</li>
+                            </ul>
+                        </div>
+
+                        <div class="scenario-box">
+                            <strong class="text-orange-700">💡 SCENARIO EXAMPLE:</strong>
+                            <p class="mt-2">Two individuals are involved in a robbery. One directly commits the robbery, while the other abets the robbery by providing information and a getaway vehicle. Both individuals can be tried jointly under Section 170(1) CPC because one committed the offence and the other abetted it within the same transaction.</p>
+                        </div>
+
+                        <div class="memorize-box">
+                            <strong class="text-yellow-700">📌 MEMORIZE:</strong>
+                            <p class="mt-2">Section 170(1) CPC permits joint trials for joint offenders when their actions are part of the same transaction or involve abetment/attempt of the same offence, as demonstrated in Teja Singh v PP and Jayaraman & Ors v PP.</p>
+                        </div>
+
+                        <div class="authority-box">
+                            <strong class="text-blue-700">⚖️ AUTHORITY:</strong>
+                            <ul class="list-disc list-inside space-y-2 mt-2 text-gray-700">
+                                <li>Section 170(1) CPC: Allows for joint trial of multiple accused persons if they are accused of the same/different offence in the same transaction, or one is accused of an offence and another of abetment/attempt to commit the same offence.</li>
+                                <li><strong>Teja Singh v PP:</strong> Held that the president was right in ordering a joint trial for bribery and abetment of bribery, as it fell within the scope of Section 170(1) CPC.</li>
+                                <li><strong>Jayaraman & Ors v PP [1979] 2 MLJ 88:</strong> Affirmed the court's discretion to allow joint trials under Section 170 CPC when the offences form part of one transaction and a series of connected acts.</li>
+                                <li><strong>Tan Kheng Ann v PP [1965] 2 MLJ 108:</strong> A joint trial for 64 accused charged with illegal assembly was held valid as the offences were committed in the same transaction.</li>
+                            </ul>
+                        </div>
+
+                        <h4 class="text-lg font-semibold text-gray-900 mt-8">Section 170(2) CPC: Specific Categories for Joinder of Offenders</h4>
+                        <p class="text-gray-700 leading-relaxed">This subsection specifies additional categories of offences where joint trials of offenders are permissible, particularly concerning property-related crimes and their abetment or attempt.</p>
+
+                        <div class="bg-white border border-gray-200 rounded p-4 space-y-4">
+                            <div>
+                                <p class="text-gray-700"><strong>Categories covered under s.170(2) CPC:</strong></p>
+                                <ul class="list-disc list-inside space-y-2 text-gray-700 mt-2">
+                                    <li>Theft, extortion, criminal breach of trust, cheating, or criminal misappropriation.</li>
+                                    <li>Receiving, retaining, assisting in disposal, or concealment of property.</li>
+                                    <li>Abetment or attempting to commit any such last-named offence.</li>
+                                </ul>
+                            </div>
+
+                            <div class="memorize-box">
+                                <strong class="text-yellow-700">📌 MEMORIZE:</strong>
+                                <p class="mt-2">Section 170(2) CPC expands joint trial possibilities for specific property-related offences and their associated abetment/attempts, ensuring comprehensive prosecution for interconnected criminal acts.</p>
+                            </div>
+
+                            <div class="authority-box">
+                                <strong class="text-blue-700">⚖️ AUTHORITY:</strong>
+                                <ul class="list-disc list-inside space-y-2 mt-2 text-gray-700">
+                                    <li>Section 170(2) CPC: Specifies categories of offences (theft, CBT, etc., and receiving/retaining property, and abetment/attempt of these) for which joint trials are allowed.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <h4 class="text-lg font-semibold text-gray-900 mt-8">Mutually Exclusive or Mutually Cumulative?</h4>
+                        <p class="text-gray-700 leading-relaxed">While the exceptions to Section 163 CPC (Sections 164, 165, 166, and 170 CPC) might appear mutually exclusive, case law has established that they are, in fact, mutually cumulative. This means that if one exception applies, the others are not necessarily excluded, allowing for greater flexibility in joining charges.</p>
+
+                        <div class="bg-white border border-gray-200 rounded p-4 space-y-4">
+                            <div>
+                                <p class="text-gray-700"><strong>Key Points:</strong></p>
+                                <ul class="list-disc list-inside space-y-2 text-gray-700 mt-2">
+                                    <li>Exceptions are mutually cumulative, not mutually exclusive.</li>
+                                    <li>If one exception applies, others are not excluded.</li>
+                                    <li>Allows for more flexible joinder of charges.</li>
+                                </ul>
+                            </div>
+
+                            <div class="memorize-box">
+                                <strong class="text-yellow-700">📌 MEMORIZE:</strong>
+                                <p class="mt-2">Remember that the exceptions to the rule against joinder of charges are mutually cumulative, meaning they can be applied in combination, as confirmed by cases like Lim Yean Leong v PP and Cheong Sik Kwan v PP.</p>
+                            </div>
+
+                            <div class="authority-box">
+                                <strong class="text-blue-700">⚖️ AUTHORITY:</strong>
+                                <ul class="list-disc list-inside space-y-2 mt-2 text-gray-700">
+                                    <li><strong>Lim Yean Leong v PP:</strong> Held that 10 charges comprising CBT, falsification of account, and forgery committed on different dates within 12 months could be tried in one trial by applying both Section 164 and Section 165 CPC.</li>
+                                    <li><strong>Lim Tain Chye v. PP [1915] FMSLR 228:</strong> Held that Sections 164 and 165 of the Code are not mutually exclusive and can be resorted to in framing additional charges.</li>
+                                    <li><strong>Cheong Sik Kwan v PP [1959] MLJ 189:</strong> Explicitly stated that the exceptions to Section 163 CPC (S.164, 165, 166, and 170 CPC) are mutually cumulative and not mutually exclusive.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+            </section>
+
+            <!-- VISUAL REFERENCE: MERMAID DIAGRAMS -->
+            <section class="mt-16 space-y-8">
+                <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">📊 Visual Reference Guides</h2>
+                    
+                    <div class="space-y-8">
+                        <!-- Charge Flowchart -->
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Charge Adequacy Assessment</h3>
+                            <div class="mermaid">
+                                graph TD
+                                    A[Is a charge present?] --> B{Does it state<br/>the offense?}
+                                    B -->|No| C["❌ DEFECTIVE<br/>s.152(1) violation"]
+                                    B -->|Yes| D{Does it mention<br/>law & section?}
+                                    D -->|No| E["❌ DEFECTIVE<br/>s.152(4) violation"]
+                                    D -->|Yes| F{Are particulars<br/>of place, time,<br/>date sufficient?}
+                                    F -->|No| G{Can manner<br/>of commission<br/>clarify?}
+                                    G -->|No| H["❌ DEFECTIVE<br/>s.153/154 violation"]
+                                    G -->|Yes| I{Was accused<br/>misled?}
+                                    F -->|Yes| I
+                                    I -->|No| J["✓ VALID CHARGE<br/>No prejudice"]
+                                    I -->|Yes| K{Failure of<br/>justice?}
+                                    K -->|No| L["✓ CURABLE<br/>s.422 remedy"]
+                                    K -->|Yes| M["❌ FATAL<br/>Conviction set aside"]
+                                    
+                                    style C fill:#ffebee,stroke:#c62828
+                                    style E fill:#ffebee,stroke:#c62828
+                                    style H fill:#ffebee,stroke:#c62828
+                                    style M fill:#ffebee,stroke:#c62828
+                                    style J fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+                                    style L fill:#fff3e0,stroke:#e65100,stroke-width:2px
+                            </div>
+                        </div>
+
+                        <!-- Joinder of Charges Decision Tree (Already included above) -->
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Exception Selection Guide</h3>
+                            <div class="mermaid">
+                                graph TD
+                                    A[Can offences be tried together?] --> B{What is the relationship<br/>between offences?}
+                                    B -->|Same kind of offence<br/>within 12 months<br/>max 3 offences| C1["✓ s.164 CPC<br/>Applicable"]
+                                    B -->|Connected in time,<br/>place, purpose<br/>Same transaction| C2["✓ s.165 CPC<br/>Applicable"]
+                                    B -->|Uncertain which<br/>specific offence<br/>facts prove| C3["✓ s.166 CPC<br/>Alternative charges"]
+                                    B -->|Multiple offenders<br/>Same transaction<br/>or abetment| C4["✓ s.170 CPC<br/>Joint trial"]
+                                    B -->|Unrelated offences<br/>different times<br/>different persons| C5["❌ NO EXCEPTION<br/>Separate trials required"]
+                                    
+                                    style C1 fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+                                    style C2 fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+                                    style C3 fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+                                    style C4 fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+                                    style C5 fill:#ffebee,stroke:#c62828,stroke-width:2px
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QUICK REFERENCE TABLE -->
+            <section class="mt-12 space-y-6">
+                <div class="bg-white border border-gray-200 rounded-lg p-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">📋 Quick Reference: Joinder Exceptions</h2>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b-2 border-gray-300 bg-gray-50">
+                                    <th class="text-left p-3 font-bold text-gray-900">Section</th>
+                                    <th class="text-left p-3 font-bold text-gray-900">Condition</th>
+                                    <th class="text-left p-3 font-bold text-gray-900">Max Offences</th>
+                                    <th class="text-left p-3 font-bold text-gray-900">Key Requirement</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr class="hover:bg-blue-50">
+                                    <td class="p-3 font-semibold text-blue-700">s.164(1)</td>
+                                    <td class="p-3">Same kind of offence</td>
+                                    <td class="p-3">3 offences</td>
+                                    <td class="p-3">Within 12 months</td>
+                                </tr>
+                                <tr class="hover:bg-blue-50">
+                                    <td class="p-3 font-semibold text-blue-700">s.165(1)</td>
+                                    <td class="p-3">Same transaction</td>
+                                    <td class="p-3">Unlimited</td>
+                                    <td class="p-3">Connected in time, place, purpose</td>
+                                </tr>
+                                <tr class="hover:bg-blue-50">
+                                    <td class="p-3 font-semibold text-blue-700">s.165(2)</td>
+                                    <td class="p-3">Multiple legal provisions</td>
+                                    <td class="p-3">Unlimited</td>
+                                    <td class="p-3">Acts breach multiple sections</td>
+                                </tr>
+                                <tr class="hover:bg-blue-50">
+                                    <td class="p-3 font-semibold text-blue-700">s.165(3)</td>
+                                    <td class="p-3">Combined acts = separate offence</td>
+                                    <td class="p-3">Unlimited</td>
+                                    <td class="p-3">Individual acts compound</td>
+                                </tr>
+                                <tr class="hover:bg-blue-50">
+                                    <td class="p-3 font-semibold text-blue-700">s.166</td>
+                                    <td class="p-3">Doubtful which offence</td>
+                                    <td class="p-3">Multiple (alternative)</td>
+                                    <td class="p-3">Facts certain, offence uncertain</td>
+                                </tr>
+                                <tr class="hover:bg-blue-50">
+                                    <td class="p-3 font-semibold text-blue-700">s.170(1)</td>
+                                    <td class="p-3">Multiple offenders</td>
+                                    <td class="p-3">Unlimited</td>
+                                    <td class="p-3">Same transaction or abetment</td>
+                                </tr>
+                                <tr class="hover:bg-blue-50">
+                                    <td class="p-3 font-semibold text-blue-700">s.170(2)</td>
+                                    <td class="p-3">Property-related crimes</td>
+                                    <td class="p-3">Unlimited</td>
+                                    <td class="p-3">Theft, CBT, cheating, etc.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER & SUMMARY -->
+            <section class="mt-16 p-8 bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200 rounded-lg">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">🎯 Master Key Principles</h2>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="memorize-box">
+                        <strong class="text-yellow-700 text-lg">📌 On Charges:</strong>
+                        <p class="mt-3">A charge must give the accused clear notice of the offence with sufficient certainty regarding time, date, place, and manner. Errors are only fatal if they mislead the accused and cause a failure of justice.</p>
+                    </div>
+                    
+                    <div class="memorize-box">
+                        <strong class="text-yellow-700 text-lg">📌 On Duplicity:</strong>
+                        <p class="mt-3">Every distinct offence must be in a separate charge. Duplicity is an illegality if the offences cannot be tried together under exceptions s.153(2), s.164-170 CPC.</p>
+                    </div>
+                    
+                    <div class="memorize-box">
+                        <strong class="text-yellow-700 text-lg">📌 On Joinder:</strong>
+                        <p class="mt-3">One charge = one trial. Exceptions exist for: same kind (s.164), same transaction (s.165), doubtful offence (s.166), and multiple offenders (s.170).</p>
+                    </div>
+                    
+                    <div class="memorize-box">
+                        <strong class="text-yellow-700 text-lg">📌 On Amendment:</strong>
+                        <p class="mt-3">Court can amend anytime before judgment, but must read & explain to accused. If amended during trial, right to recall witnesses is essential and deprivation is fatal.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- END CONTENT -->
+            <div class="mt-16 p-8 bg-blue-50 border border-blue-200 rounded-lg text-center">
+                <p class="text-lg text-gray-700">
+                    <strong>Last Updated:</strong> February 7, 2026<br>
+                    <strong>Source:</strong> Criminal Procedure Law Revision Guide: Charge<br>
+                    <strong>Scope:</strong> Sections 1.0-12.0 (Complete Material)
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <!-- FLOATING TOC PANEL (Hidden by default) -->
+    <div id="toc-panel" class="hidden fixed right-0 top-0 w-96 h-screen bg-white border-l border-gray-200 shadow-2xl p-8 overflow-y-auto z-50">
+        <button onclick="document.getElementById('toc-panel').classList.add('hidden')" class="absolute top-4 right-4 text-2xl text-gray-500 hover:text-gray-900">
+            ✕
+        </button>
+        
+        <h2 class="text-2xl font-bold text-gray-900 mb-6 mt-8">Quick Navigation</h2>
+        
+        <div class="space-y-3">
+            <h3 class="text-sm font-bold uppercase text-gray-600 tracking-wider">Part 1: Charge</h3>
+            <a href="#intro-charge" class="block px-3 py-2 text-sm text-gray-700 hover:bg-blue-100 hover:text-blue-700 rounded">1. Introduction</a>
+            <a href="#form-charge" class="block px-3 py-2 text-sm text-gray-700 hover:bg-blue-100 hover:text-blue-700 rounded">2. Form of Charge</a>
+            <a href="#omission-charge" class="block px-3 py-2 text-sm text-gray-700 hover:bg-blue-100 hover:text-blue-700 rounded">3. Omission to Frame</a>
+            <a href="#drafting" class="block px-3 py-2 text-sm text-gray-700 hover:bg-blue-100 hover:text-blue-700 rounded">4. Drafting</a>
+            <a href="#errors" class="block px-3 py-2 text-sm text-gray-700 hover:bg-blue-100 hover:text-blue-700 rounded">5. Errors in Charges</a>
+            <a href="#amendment" class="block px-3 py-2 text-sm text-gray-700 hover:bg-blue-100 hover:text-blue-700 rounded">6. Amendment</a>
+            
+            <h3 class="text-sm font-bold uppercase text-gray-600 tracking-wider mt-6">Part 2: Joinder</h3>
+            <a href="#joinder-intro" class="block px-3 py-2 text-sm text-gray-700 hover:bg-blue-100 hover:text-blue-700 rounded">7. Duplicity Rule</a>
+            <a href="#joinder-rule" class="block px-3 py-2 text-sm text-gray-700 hover:bg-blue-100 hover:text-blue-700 rounded">8. Joinder Rule</a>
+            <a href="#section-164" class="block px-3 py-2 text-sm text-gray-700 hover:bg-blue-100 hover:text-blue-700 rounded">9. s.164 - Same Kind</a>
+            <a href="#section-165" class="block px-3 py-2 text-sm text-gray-700 hover:bg-blue-100 hover:text-blue-700 rounded">10. s.165 - Transaction</a>
+            <a href="#section-166" class="block px-3 py-2 text-sm text-gray-700 hover:bg-blue-100 hover:text-blue-700 rounded">11. s.166 - Doubtful</a>
+            <a href="#section-170" class="block px-3 py-2 text-sm text-gray-700 hover:bg-blue-100 hover:text-blue-700 rounded">12. s.170 - Offenders</a>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Mermaid
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose'
+        });
+        
+        // Smooth scroll with offset for fixed header
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const top = target.offsetTop - offset;
+                    window.scrollTo({ top: top, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Auto-close TOC when clicking a link
+        document.getElementById('toc-panel').querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('toc-panel').classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
